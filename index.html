@@ -44,6 +44,30 @@
       overflow-x: hidden;
       position: relative;
       line-height: 1.55;
+      transition: filter 0.4s ease;
+    }
+
+    /* Sound Toggle */
+    .sound-toggle {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 85;
+      background: rgba(9, 41, 32, 0.9);
+      border: 1.5px solid var(--border-gold);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .sound-toggle:hover {
+      transform: scale(1.05);
+      border-color: var(--gold);
     }
 
     /* Canvases */
@@ -123,6 +147,55 @@
       to { transform: translateY(-10px); opacity: 0; }
     }
 
+    /* Antler Lights & Disco Mode */
+    .antler-lights {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    body.antler-lights-on .antler-lights {
+      opacity: 1;
+    }
+    body.antler-lights-on .antler-bulb-1 { animation: bulbPulse 0.8s infinite alternate; }
+    body.antler-lights-on .antler-bulb-2 { animation: bulbPulse 0.8s 0.25s infinite alternate; }
+    body.antler-lights-on .antler-bulb-3 { animation: bulbPulse 0.8s 0.5s infinite alternate; }
+
+    @keyframes bulbPulse {
+      from { opacity: 0.4; filter: drop-shadow(0 0 1px #fff); }
+      to { opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+    }
+
+    body.disco-mode .deer-svg-body {
+      animation: deerDisco 0.48s infinite ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes deerDisco {
+      0%, 100% { transform: rotate(-6deg) translateY(0) scale(1); }
+      25% { transform: rotate(0deg) translateY(-6px) scale(1.04); }
+      50% { transform: rotate(6deg) translateY(0) scale(1); }
+      75% { transform: rotate(0deg) translateY(-5px) scale(1.04); }
+    }
+
+    /* Nose Boop & Munching Animations */
+    .deer-nose {
+      transition: filter 0.2s ease, transform 0.2s ease;
+      transform-origin: 60px 78px;
+    }
+
+    .booped .deer-nose {
+      filter: drop-shadow(0 0 12px #ff1e38) brightness(1.35);
+      transform: scale(1.35);
+    }
+
+    .munching svg {
+      animation: munchAnim 0.22s 4 alternate ease-in-out !important;
+    }
+
+    @keyframes munchAnim {
+      from { transform: scaleY(1) scaleX(1); }
+      to { transform: scaleY(0.92) scaleX(1.07); }
+    }
+
     /* Layout & Typography */
     .wrapper {
       position: relative;
@@ -133,7 +206,7 @@
     }
 
     section {
-      padding: 64px 0;
+      padding: 60px 0;
       position: relative;
     }
 
@@ -190,10 +263,10 @@
       gap: 8px;
       border: none;
       border-radius: 999px;
-      padding: 13px 26px;
+      padding: 13px 24px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
       text-decoration: none;
@@ -234,6 +307,16 @@
       filter: brightness(1.06);
     }
 
+    .btn-disco {
+      background: linear-gradient(135deg, #b56eff 0%, #ff5fa2 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(213, 95, 255, 0.38);
+    }
+    .btn-disco:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
       color: var(--snow);
@@ -241,6 +324,12 @@
     }
     .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-ghost.active-toggle {
+      background: rgba(247, 208, 112, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-bright);
     }
 
     .btn:disabled {
@@ -276,8 +365,8 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      padding-top: 38px;
-      padding-bottom: 48px;
+      padding-top: 44px;
+      padding-bottom: 44px;
     }
 
     .hero-hint {
@@ -299,35 +388,82 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin: 28px 0 32px;
+      margin: 28px 0 24px;
     }
 
     .hero-deer-chip {
+      position: relative;
       background: rgba(11, 45, 35, 0.85);
-      border: 1px solid rgba(247, 208, 112, 0.3);
+      border: 1.5px solid rgba(247, 208, 112, 0.3);
       border-radius: 22px;
       padding: 12px 14px 10px;
-      width: 128px;
+      width: 132px;
       text-align: center;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       animation: bobbing 3.2s ease-in-out infinite;
     }
 
-    .hero-deer-chip:nth-child(even) {
-      animation-delay: 0.7s;
-    }
-    .hero-deer-chip:nth-child(3n) {
-      animation-delay: 1.4s;
-    }
+    .hero-deer-chip:nth-child(even) { animation-delay: 0.7s; }
+    .hero-deer-chip:nth-child(3n) { animation-delay: 1.4s; }
 
     .hero-deer-chip:hover {
       transform: translateY(-8px) scale(1.05);
       border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(247, 208, 112, 0.22);
+    }
+
+    .hero-deer-chip.jump-pop {
+      animation: heroJump 0.45s ease !important;
+    }
+
+    @keyframes heroJump {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-20px) scale(1.12) rotate(-5deg); }
+      70% { transform: translateY(-6px) scale(1.05) rotate(4deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .hero-speech {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fffdf5;
+      color: #162621;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+      z-index: 20;
+      animation: speechPop 1.8s ease forwards;
+    }
+
+    .hero-speech::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #fffdf5 transparent transparent;
+    }
+
+    @keyframes speechPop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, -2px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
     }
 
     .hero-deer-chip svg {
-      width: 86px;
-      height: 86px;
+      width: 88px;
+      height: 88px;
       display: block;
       margin: 0 auto 4px;
     }
@@ -338,9 +474,24 @@
       color: var(--gold-bright);
     }
 
+    .hero-chip-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     @keyframes bobbing {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
+    }
+
+    .hero-fun-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .hero-actions {
@@ -576,7 +727,7 @@
 
     .pet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 18px;
     }
 
@@ -591,6 +742,8 @@
       overflow: hidden;
       user-select: none;
       touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
     }
 
     .pet-card:hover {
@@ -633,27 +786,70 @@
     }
 
     .pet-acc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
 
+    .deer-traits {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      text-align: left;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      color: #d6ebe3;
+    }
+    .deer-traits strong {
+      color: var(--gold-bright);
+    }
+
     .pet-quote {
-      min-height: 36px;
+      min-height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #fff;
       background: rgba(255, 255, 255, 0.07);
       border-radius: 12px;
       padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .deer-mini-actions {
+      display: flex;
+      gap: 8px;
       margin-bottom: 12px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      border: 1px solid rgba(247, 208, 112, 0.3);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--snow);
+      border-radius: 12px;
+      padding: 7px 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .mini-btn:hover {
+      background: rgba(247, 208, 112, 0.18);
+      border-color: var(--gold);
+    }
+    .mini-btn:active {
+      transform: scale(0.94);
     }
 
     .pet-bar-wrap {
       text-align: left;
+      margin-top: auto;
     }
 
     .pet-bar-labels {
@@ -687,13 +883,15 @@
       position: absolute;
       pointer-events: none;
       font-size: 1.25rem;
-      animation: floatHeart 0.9s ease-out forwards;
+      font-weight: 900;
+      animation: floatHeart 0.95s ease-out forwards;
       z-index: 12;
+      white-space: nowrap;
     }
 
     @keyframes floatHeart {
       0% { transform: translate(-50%, 0) scale(0.7); opacity: 1; }
-      100% { transform: translate(-50%, -65px) scale(1.35); opacity: 0; }
+      100% { transform: translate(-50%, -68px) scale(1.3); opacity: 0; }
     }
 
     /* Section 4: Final Race */
@@ -789,7 +987,7 @@
 
     .race-lane {
       position: relative;
-      height: 62px;
+      height: 66px;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
@@ -858,6 +1056,23 @@
       display: inline-block;
     }
 
+    .race-bubble {
+      position: absolute;
+      bottom: calc(100% - 4px);
+      left: 10px;
+      background: #fffdf5;
+      color: #162621;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      animation: speechPop 1.4s ease forwards;
+      z-index: 10;
+    }
+
     @keyframes gallop {
       0% { transform: translateY(0) rotate(-4deg); }
       100% { transform: translateY(-5px) rotate(4deg); }
@@ -915,7 +1130,7 @@
     }
 
     .leaderboard {
-      max-width: 520px;
+      max-width: 560px;
       margin: 0 auto;
       text-align: left;
       display: flex;
@@ -927,8 +1142,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: rgba(255, 255, 255, 0.06);
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       font-weight: 700;
     }
@@ -936,6 +1152,12 @@
       background: rgba(247, 208, 112, 0.22);
       border: 1px solid var(--gold);
       color: var(--gold-bright);
+    }
+    .lb-title {
+      font-size: 0.8rem;
+      color: var(--mint);
+      font-weight: 800;
+      text-align: right;
     }
 
     /* Footer */
@@ -964,16 +1186,21 @@
     @media (max-width: 720px) {
       .card-panel { padding: 24px 16px; }
       .grill-controls { grid-template-columns: 1fr; }
-      .hero-deer-chip { width: 102px; padding: 10px 8px; }
-      .hero-deer-chip svg { width: 70px; height: 70px; }
+      .hero-deer-chip { width: 108px; padding: 10px 8px; }
+      .hero-deer-chip svg { width: 72px; height: 72px; }
       .elf-bubble { position: static; margin: 10px; max-width: none; }
       .elf-bubble::after { display: none; }
       .finish-line { right: 32px; }
       .racer-deer svg { width: 42px; height: 42px; }
+      .sound-toggle { top: 10px; left: 10px; padding: 6px 11px; font-size: 0.8rem; }
+      .lb-row { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .lb-title { text-align: left; }
     }
   </style>
 </head>
 <body>
+
+  <button class="sound-toggle" id="sound-toggle" title="Включить или выключить звуки">🔊 Звук: вкл</button>
 
   <canvas id="snow-canvas"></canvas>
   <canvas id="fireworks-canvas"></canvas>
@@ -990,21 +1217,26 @@
 
   <main class="wrapper">
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION (МГКИ только здесь!) -->
     <section class="hero">
-      <div class="hero-hint">🎄 Лови падающие ёлочные игрушки — внутри спрятаны пожелания!</div>
+      <div class="hero-hint">🎄 Лови падающие игрушки и жми на оленят — у каждого есть прикол!</div>
       <br />
       <span class="script-tag">С Рождеством и Новым годом!</span>
       <h1>Большой рождественский побег бывших студентов МГКИ</h1>
       <p class="subtitle">
-        На Северном полюсе переполох! Семь сбежавших бывших студентов МГКИ — <strong>Маша, Лия, Аня, Полина, Глеб, Юля и Настя</strong> — снова влипли в праздничную авантюру (учёба позади, а талант красиво сбегать остался!). Помоги нашим оленятам перехитрить злых эльфов и узнай, кто домчится до финиша первым!
+        На Северном полюсе переполох! Семь сбежавших бывших студентов МГКИ в обличье рождественских оленей — <strong>Маша, Лия, Аня, Полина, Глеб, Юля и Настя</strong> — попали в праздничную авантюру. Помоги им перехитрить злых эльфов и узнай, кто домчится до финиша первым!
       </p>
 
       <div class="hero-deer-parade" id="hero-parade"></div>
 
+      <div class="hero-fun-bar">
+        <button class="btn btn-ghost" id="toggle-lights-btn">💡 Нарядить рога гирляндой</button>
+        <button class="btn btn-disco" id="toggle-disco-btn">🪩 Оленья дискотека!</button>
+      </div>
+
       <div class="hero-actions">
         <a href="#story" class="btn btn-red">🔥 Что стряслось?</a>
-        <a href="#petting" class="btn btn-gold">💖 Погладить оленят</a>
+        <a href="#petting" class="btn btn-gold">💖 Погладить и угостить</a>
         <a href="#race" class="btn btn-ghost">🏁 К финальному побегу</a>
       </div>
     </section>
@@ -1014,17 +1246,17 @@
       <div class="card-panel">
         <div class="story-header">
           <span class="script-tag">Экстренный выпуск</span>
-          <h2>Тревога на Северном полюсе! Сбежавшие студенты МГКИ в опасности</h2>
+          <h2>Тревога на Северном полюсе! Как всё началось</h2>
           <p class="subtitle">
-            Обиженные эльфы узнали, что бывшие студенты МГКИ давно сбежали с пар во взрослую жизнь, и решили изловить нашу семёрку… <strong>на рождественский шашлык!</strong> Они уже развели мангал, но оленята-выпускники спрятались за сугробом и готовят легендарный побег.
-            <br><strong>Затуши огонь снежками</strong> (жми на кнопку или кликай прямо по пламени), чтобы сбить эльфов с толку и дать сбежавшим студентам МГКИ фору на старте!
+            Обиженные эльфы устали работать без премии и решили сдать наших оленят… <strong>на рождественский шашлык!</strong> Они уже развели мангал, но наша семёрка спряталась за сугробом и готовит побег.
+            <br><strong>Затуши огонь снежками</strong> (жми на кнопку или кликай прямо по пламени), чтобы сбить эльфов с толку и дать оленям фору на старте!
           </p>
         </div>
 
         <div class="story-scene-wrap" id="grill-scene">
-          <div class="elf-bubble" id="elf-bubble">😈 Хе-хе, сбежали из МГКИ, но от нашего мангала не уйдёте!</div>
+          <div class="elf-bubble" id="elf-bubble">😈 Хе-хе, угли горят отлично! Скоро будет шашлык!</div>
 
-          <svg id="grill-svg" viewBox="0 0 840 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сцена: эльфы у мангала и сбежавшие студенты МГКИ в образе оленей за сугробом">
+          <svg id="grill-svg" viewBox="0 0 840 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сцена: эльфы у мангала и олени за сугробом">
             <!-- Moon & Stars -->
             <circle cx="720" cy="60" r="32" fill="#fff5cc" opacity="0.92"/>
             <circle cx="708" cy="54" r="28" fill="#071e2b"/>
@@ -1079,9 +1311,9 @@
 
             <!-- Front Snowdrift covering deer -->
             <path d="M0,255 Q150,205 310,275 L310,340 L0,340 Z" fill="#f3fbfd"/>
-            <text x="46" y="295" fill="#195647" font-size="14" font-weight="900">«Тсс! Бежим, как с пар в МГКИ!»</text>
+            <text x="58" y="295" fill="#195647" font-size="14" font-weight="900">«Тсс! Туши мангал, бежим!»</text>
 
-            <!-- Evil Elf 1 (left of grill) -->
+            <!-- Evil Elf 1 -->
             <g id="elf-left" transform="translate(360,152)">
               <rect x="24" y="106" width="10" height="24" rx="4" fill="#b71c1c"/>
               <rect x="44" y="106" width="10" height="24" rx="4" fill="#b71c1c"/>
@@ -1106,7 +1338,7 @@
               </g>
             </g>
 
-            <!-- Evil Elf 2 (right of grill) -->
+            <!-- Evil Elf 2 -->
             <g id="elf-right" transform="translate(650,156)">
               <rect x="24" y="104" width="10" height="24" rx="4" fill="#1565c0"/>
               <rect x="44" y="104" width="10" height="24" rx="4" fill="#1565c0"/>
@@ -1132,14 +1364,12 @@
 
             <!-- Grill & Interactive Fire -->
             <g id="grill-group" transform="translate(468,176)">
-              <!-- Smoke -->
               <g id="grill-smoke">
                 <circle class="smoke-puff" cx="62" cy="-22" r="14" fill="#cfd8dc" opacity="0.55"/>
                 <circle class="smoke-puff" cx="84" cy="-35" r="18" fill="#eceff1" opacity="0.45"/>
                 <circle class="smoke-puff" cx="105" cy="-24" r="12" fill="#cfd8dc" opacity="0.5"/>
               </g>
 
-              <!-- Flames (clickable!) -->
               <g id="fire-hitbox">
                 <g id="fire-flames">
                   <path class="flame-anim" d="M24,42 Q38,-18 60,12 Q78,-35 98,12 Q122,-15 138,42 Z" fill="#ff5722"/>
@@ -1149,18 +1379,15 @@
                 <rect x="10" y="-36" width="142" height="92" fill="transparent"/>
               </g>
 
-              <!-- Snow mound when fire is out -->
               <g id="grill-snow-cap" opacity="0">
                 <path d="M12,42 Q44,12 80,22 Q118,8 148,42 Z" fill="#ffffff"/>
                 <circle cx="52" cy="30" r="10" fill="#e1f5fe"/>
                 <circle cx="106" cy="28" r="12" fill="#e1f5fe"/>
               </g>
 
-              <!-- Grill Legs -->
               <line x1="26" y1="86" x2="18" y2="128" stroke="#263238" stroke-width="7" stroke-linecap="round"/>
               <line x1="134" y1="86" x2="142" y2="128" stroke="#263238" stroke-width="7" stroke-linecap="round"/>
 
-              <!-- Grill Metal Box -->
               <rect x="10" y="38" width="140" height="54" rx="8" fill="#37474f" stroke="#212b30" stroke-width="3"/>
               <rect x="18" y="46" width="124" height="38" rx="4" fill="#263238"/>
               <text x="80" y="71" text-anchor="middle" fill="#ffca28" font-size="18" font-weight="900" letter-spacing="2">ШАШЛЫК</text>
@@ -1178,7 +1405,7 @@
               <div class="fire-meter-fill" id="fire-meter-fill"></div>
             </div>
             <div class="fire-status-note" id="fire-status-note">
-              Попади 5 раз снежками, чтобы затушить огонь и дать сбежавшим студентам МГКИ фору в финальном забеге!
+              Попади 5 раз снежками, чтобы затушить огонь и дать оленям фору в финальном забеге!
             </div>
           </div>
 
@@ -1190,30 +1417,33 @@
 
         <!-- Bet Widget -->
         <div class="bet-box">
-          <h3>🎯 Твоя ставка — кто из бывших студентов МГКИ сбежит первым?</h3>
+          <h3>🎯 Твоя ставка — кто сбежит первым?</h3>
           <p style="color: var(--text-muted); font-size: 0.95rem;">
-            Выбери своего фаворита! А ниже можно погладить любимого оленёнка, чтобы поднять его шансы на побег.
+            Выбери своего фаворита! А ниже можно погладить, угостить и пожмякать нос любимому оленёнку, чтобы поднять его шансы на побег.
           </p>
           <div class="bet-grid" id="bet-grid"></div>
-          <div class="bet-feedback" id="bet-feedback">Ставка ещё не сделана — выбери беглеца из МГКИ!</div>
+          <div class="bet-feedback" id="bet-feedback">Ставка ещё не сделана — выбери оленёнка!</div>
         </div>
       </div>
     </section>
 
-    <!-- PETTING SECTION -->
+    <!-- PETTING & FUN QUIRKS SECTION -->
     <section id="petting">
       <div class="card-panel">
         <div class="pet-header">
           <span class="script-tag">Подготовка к забегу</span>
-          <h2>Погладь сбежавших студентов МГКИ на удачу!</h2>
+          <h2>Погладь оленей и проверь их приколюхи!</h2>
           <p class="subtitle">
-            Кликай по оленятам или поводи по ним курсором (пальцем) — чем счастливее наш беглый выпускник, тем выше его <strong>«Удача побега» (до +25%)</strong>, которая повышает шанс турбо-рывка в финале!
+            Гладь оленят кликами или водя по ним курсором, <strong>бипай красные носы</strong> и <strong>подкармливай вкусняшками</strong> — чем счастливее оленёнок, тем выше его <strong>«Удача побега» (до +25%)</strong> в финале!
           </p>
         </div>
 
         <div class="pet-toolbar">
-          <div class="pet-summary" id="pet-summary">Готовы к побегу: 0 из 7 студентов МГКИ</div>
-          <button class="btn btn-gold" id="pet-all-btn">✨ Погладить всех сразу</button>
+          <div class="pet-summary" id="pet-summary">Готовы к побегу: 0 из 7 оленей</div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-ghost" id="boop-all-btn">🔴 Бипнуть всех хором</button>
+            <button class="btn btn-gold" id="pet-all-btn">✨ Погладить всех сразу</button>
+          </div>
         </div>
 
         <div class="pet-grid" id="pet-grid"></div>
@@ -1225,9 +1455,9 @@
       <div class="card-panel">
         <div class="race-header">
           <span class="script-tag">Главная мини-игра</span>
-          <h2>Финальный побег бывших студентов МГКИ!</h2>
+          <h2>Финальный побег от злых эльфов!</h2>
           <p class="subtitle">
-            Кто быстрее?! Каждый забег непредсказуем: наши беглецы включают турбо-носы, а во время бега можно подкидывать им мандаринки для ускорения!
+            Кто быстрее?! Каждый забег непредсказуем: оленята включают турбо-носы, шутят на бегу, а ты можешь подкидывать им мандаринки для ускорения!
           </p>
         </div>
 
@@ -1237,7 +1467,7 @@
         </div>
 
         <div class="race-commentary" id="race-commentary">
-          Сбежавшие бывшие студенты МГКИ на старте! Жми «Начать побег!», и посмотрим, кто первым удерёт от эльфов!
+          Олени на старте! Жми «Начать побег!», и посмотрим, кто первым удерёт от эльфов!
         </div>
 
         <div class="race-track" id="race-track">
@@ -1265,10 +1495,10 @@
 
   <footer>
     <div class="footer-card">
-      <span class="script-tag">Счастливого Рождества, легенды МГКИ!</span>
+      <span class="script-tag">Счастливого Рождества!</span>
       <h2>Пусть год будет тёплым, весёлым и без злых эльфов!</h2>
       <p>
-        Маша, Лия, Аня, Полина, Глеб, Юля и Настя — сбежавших бывших студентов МГКИ никому не остановить! Пусть у каждого в новом году будет море смеха, вдохновения, уютных вечеров, вкусных мандаринок и только счастливые приключения!
+        Маша, Лия, Аня, Полина, Глеб, Юля и Настя — пусть у каждого в новом году будет море смеха, вдохновения, уютных вечеров, вкусных мандаринок и только счастливые приключения!
       </p>
       <button class="btn btn-gold" id="fireworks-btn">🎆 Запустить праздничный салют!</button>
     </div>
@@ -1276,60 +1506,136 @@
 
   <script>
     /* =========================================
-       DATA: 7 UNIQUE DEER (EX-MGKI STUDENTS)
+       SIMPLE WEB AUDIO SFX (NO EXTERNAL FILES)
+    ========================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.08, endFreq = null) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+        }
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    const SFX = {
+      boop: () => playTone(520, 0.14, 'triangle', 0.11, 880),
+      munch: () => {
+        playTone(260, 0.07, 'square', 0.05, 190);
+        setTimeout(() => playTone(320, 0.07, 'square', 0.05, 220), 90);
+      },
+      pet: () => playTone(660 + Math.random() * 180, 0.09, 'sine', 0.05, 920),
+      snowball: () => playTone(380, 0.18, 'sine', 0.08, 130),
+      fanfare: () => {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.22, 'triangle', 0.09), i * 110);
+        });
+      }
+    };
+
+    document.getElementById('sound-toggle').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.textContent = soundEnabled ? '🔊 Звук: вкл' : '🔇 Звук: выкл';
+      if (soundEnabled) SFX.boop();
+    });
+
+    /* =========================================
+       DATA: 7 UNIQUE DEER WITH QUIRKS
     ========================================= */
     const DEER_LIST = [
       {
         id: 'masha',
         name: 'Маша',
         accLabel: 'Красный шарф и звёздочка',
+        superpower: 'Ослепляет шарфом и харизмой',
+        weakness: 'Не может пройти мимо гирлянд',
         coat: '#c6824e',
         belly: '#f3d2b3',
-        quotes: ['Мур-мур! Красный шарф греет!', 'После МГКИ никакие эльфы не страшны!', 'Ещё чуть-чуть за ушком! ✨', 'Всё, пошла на взлёт — не догонят!'],
+        heroLines: ['Бип! Звезда в эфире! ⭐', 'Шарф поправлен — можно бежать!', 'Кто трогает мои рога?!'],
+        boopLine: '🔴 БИИП! Нос включён в режим маяка!',
+        quotes: ['Мур-мур! Красный шарф греет!', 'Я самая быстрая звёздочка!', 'Ещё чуть-чуть за ушком! ✨', 'Всё, эльфам меня не догнать!'],
         prophecy: 'Машу в новом году ждёт ослепительная удача, звёздные победы и самые тёплые обнимашки!'
       },
       {
         id: 'liya',
         name: 'Лия',
         accLabel: 'Сиреневая шапка с помпоном',
+        superpower: 'Пружинит по сугробам на помпоне',
+        weakness: 'Сразу уютно засыпает под пледом',
         coat: '#b87446',
         belly: '#efd0b4',
-        quotes: ['Помпон аж подпрыгивает!', 'Обожаю, когда гладят!', 'Закалка МГКИ + уют = победа! 💜', 'Готова мчаться сквозь сугробы!'],
+        heroLines: ['Помпон держу — лечу! 💜', 'Хи-хи, щекотно же!', 'А мандаринки сегодня будут?'],
+        boopLine: '🔴 БИП! Помпон аж подпрыгнул!',
+        quotes: ['Помпон аж подпрыгивает!', 'Обожаю, когда гладят!', 'Уют на максимум! 💜', 'Готова мчаться сквозь сугробы!'],
         prophecy: 'Лию ждёт год настоящего волшебства, ярких путешествий и сбывшихся заветных желаний!'
       },
       {
         id: 'anya',
         name: 'Аня',
         accLabel: 'Бирюзовые наушники и румянец',
+        superpower: 'Включает турбо под любимый бит',
+        weakness: 'Пританцовывает прямо на бегу',
         coat: '#cf8e5a',
         belly: '#f8dcc2',
-        quotes: ['Музыка на полную, бежим!', 'Хи-хи, щекотно! 🎧', 'Сбегаю красиво и под бит!', 'Ритм пойман — к старту готова!'],
+        heroLines: ['Трек на максимум! 🎧', 'Слышу только звон бубенцов!', 'Ловлю новогодний вайб!'],
+        boopLine: '🔴 БИП! Переключила песню носом!',
+        quotes: ['Музыка на полную, бежим!', 'Хи-хи, щекотно! 🎧', 'Ловлю новогодний вайб!', 'Ритм пойман — к старту готова!'],
         prophecy: 'Аню ждёт море вдохновения, крутых событий, радостных встреч и только любимые треки по жизни!'
       },
       {
         id: 'polina',
         name: 'Полина',
         accLabel: 'Колпак Санты',
+        superpower: 'Есть личный блат у Санты',
+        weakness: 'Тайно таскает конфеты из мешка',
         coat: '#b36e3e',
         belly: '#ecd0b3',
-        quotes: ['Хо-хо-хо! Это мой колпак!', 'Ой, как приятно! 🎅', 'С пар сбегали — и от эльфов уйдём!', 'Турбо-колпак активирован!'],
+        heroLines: ['Хо-хо-хо! Где подарки? 🎅', 'Колпак даёт +100 к скорости!', 'Эльфы, я всё расскажу Санте!'],
+        boopLine: '🔴 БИП! Сработала сигнализация Санты!',
+        quotes: ['Хо-хо-хо! Это мой колпак!', 'Ой, как приятно! 🎅', 'Санта точно на моей стороне!', 'Турбо-колпак активирован!'],
         prophecy: 'Полине новый год принесёт мешок приятных сюрпризов, смелых побед и бесконечного позитива!'
       },
       {
         id: 'gleb',
         name: 'Глеб',
         accLabel: 'Сине-золотой шарф и зимние очки',
+        superpower: 'Видит финиш сквозь любую метель',
+        weakness: 'Долго протирает очки перед стартом',
         coat: '#9e5d34',
         belly: '#e4c3a4',
-        quotes: ['Очки протёр — вижу финиш!', 'Одобряю, можно ещё! 🕶️', 'Школа МГКИ — это стиль и скорость!', 'Эльфы увидят только мой хвост!'],
+        heroLines: ['Очки на месте — погнали! 🕶️', 'Спокойно, побег по плану!', 'Стиль важнее паники!'],
+        boopLine: '🔴 БИП! Включён дальний свет фар!',
+        quotes: ['Очки протёр — вижу финиш!', 'Одобряю, можно ещё! 🕶️', 'Стиль + скорость = победа!', 'Эльфы увидят только мой хвост!'],
         prophecy: 'Глеба ждёт год мощных достижений, классных идей, железного спокойствия и больших побед!'
       },
       {
         id: 'yulia',
         name: 'Юля',
         accLabel: 'Розовый берет со снежинкой',
+        superpower: 'Идеальный снежный дрифт в берете',
+        weakness: 'Останавливается пофоткать снежинки',
         coat: '#cb8857',
         belly: '#f7dac0',
+        heroLines: ['Берет не помни, хи-хи! ❄️', 'Какая красивая снежинка!', 'Сбегаю красиво и грациозно!'],
+        boopLine: '🔴 БИП! Снежинка заискрилась!',
         quotes: ['Берет не помни, хи-хи! ❄️', 'Так нежно и уютно!', 'Снежинка искрится от счастья!', 'Я лечу как зимний ветерок!'],
         prophecy: 'Юлю в новом году ждут нежные чудеса, яркие улыбки, гармония и море поводов для радости!'
       },
@@ -1337,46 +1643,78 @@
         id: 'nastya',
         name: 'Настя',
         accLabel: 'Горчичный снуд и веточка остролиста',
+        superpower: 'Заряжает всех уютной аурой',
+        weakness: 'Отвлекается на ароматный чай',
         coat: '#ba7747',
         belly: '#f1d2b5',
-        quotes: ['Снуд греет, сердце поёт! 🌿', 'Ой, как здорово!', 'Ягодки на удачу заряжены!', 'К легендарному побегу готова!'],
+        heroLines: ['В снуде тепло и быстро! 🌿', 'А после забега — пить какао!', 'Ягодки остролиста на удачу!'],
+        boopLine: '🔴 БИП! Активирован турбо-уют!',
+        quotes: ['Снуд греет, сердце поёт! 🌿', 'Ой, как здорово!', 'Ягодки на удачу заряжены!', 'К побегу готова на все сто!'],
         prophecy: 'Настю ждёт год невероятного уюта, блестящих успехов, тёплых встреч и самых вкусных праздников!'
       }
     ];
 
+    const TREATS = [
+      { icon: '🥕', text: 'Хрум-хрум! Сочная морковка — сила копыт +100!' },
+      { icon: '🍪', text: 'Ням! Имбирный пряник — самый вкусный допинг!' },
+      { icon: '🍊', text: 'О да, мандаринка! Сразу пахнет победой!' },
+      { icon: '☕', text: 'Тёплое какао с маршмеллоу — теперь точно улечу!' }
+    ];
+
+    const RACE_MINI_QUOTES = [
+      'Вижу оливье!',
+      'Снежный дрифт!',
+      'Не догоните!',
+      'Турбо-копыта!',
+      'Эльф поскользнулся!',
+      'Потерял(а) варежку!',
+      'Хочу мандарин!',
+      'Лечу на рогах!'
+    ];
+
+    const FUN_AWARDS = [
+      '👑 Молния Северного полюса',
+      '🌀 Мастер снежного дрифта',
+      '🍊 Главный по мандаринкам',
+      '🕶️ Самый стильный побег',
+      '🍪 Бежал(а) за пряником',
+      '🔔 Гроза злых эльфов',
+      '✨ Финиш с королевским спокойствием'
+    ];
+
     const WISHES = [
       '🎄 Пусть этот год подарит тебе миллион поводов для искренней улыбки!',
-      '✨ Пусть все сложные задачи решаются легко, как зачёт автоматом!',
+      '✨ Пусть все сложные задачи решаются легко, как по волшебству!',
       '🍊 Пусть в доме всегда пахнет мандаринами, уютом и праздником!',
       '🎁 Пусть под ёлкой и в жизни всегда ждут приятные сюрпризы!',
-      '❄️ Пусть рядом всегда будут те самые верные друзья из МГКИ и не только!',
+      '❄️ Пусть рядом всегда будут самые верные и весёлые друзья!',
       '🌟 Пусть смелые мечты обязательно сбудутся уже совсем скоро!',
       '💖 Пусть каждый день приносит тепло, вдохновение и хорошее настроение!'
     ];
 
     const ELF_QUOTES_HIT = [
-      '❄️ Ай! Опять эти бывшие студенты МГКИ хулиганят!',
+      '❄️ Ай! Кто кидается снежками?!',
       '🥶 Брр! Вода капает прямо на угли!',
       '😠 Прекратите! Мой шашлык остывает!',
-      '☃️ Апчхи! Да кто вас так метко научил кидаться?!',
-      '😭 Всё, огонь погас! Студенты МГКИ снова нас перехитрили!'
+      '☃️ Апчхи! Да что ж вы творите?!',
+      '😭 Всё, огонь погас! Мы продрогли! Олени уходят!'
     ];
 
     const RACE_HYPES = [
-      'Кто быстрее?! Бегут шустрее, чем с последней пары!',
-      'Закалка МГКИ в действии — эльфы пыхтят позади!',
+      'Кто быстрее?! Давай-давай, жми на копыта!',
+      'Эльфы пыхтят сзади, но олени ускоряются!',
       'Красные носы сияют на полную мощность!',
-      'Вот это побег! Сугробы летят во все стороны!',
-      'Кидай мандаринки, чтобы добавить беглецам скорости!'
+      'Вот это гонка! Сугробы летят во все стороны!',
+      'Кидай мандаринки, чтобы добавить скорости!'
     ];
 
     /* =========================================
        STATE
     ========================================= */
     const state = {
-      fireLevel: 100, // 100 -> 0 in 5 hits (20 per hit)
+      fireLevel: 100,
       betId: null,
-      petProgress: {}, // id -> 0..100
+      petProgress: {},
       allPettedNotified: false,
       racing: false,
       raceRaf: null,
@@ -1389,7 +1727,6 @@
        UNIQUE SVG GENERATOR FOR EACH DEER
     ========================================= */
     function createDeerSVG(deer) {
-      let accessoryBack = '';
       let accessoryFront = '';
 
       switch (deer.id) {
@@ -1466,38 +1803,60 @@
 
       return `
         <svg viewBox="0 0 120 128" xmlns="http://www.w3.org/2000/svg" aria-label="${deer.name}">
-          <g stroke="#6b3e26" stroke-width="5.5" stroke-linecap="round" fill="none">
-            <path d="M42,40 C34,24 22,18 16,8"/>
-            <path d="M32,26 L36,12"/>
-            <path d="M25,18 L14,22"/>
-            <path d="M78,40 C86,24 98,18 104,8"/>
-            <path d="M88,26 L84,12"/>
-            <path d="M95,18 L106,22"/>
+          <g class="deer-svg-body">
+            <!-- Antlers -->
+            <g stroke="#6b3e26" stroke-width="5.5" stroke-linecap="round" fill="none">
+              <path d="M42,40 C34,24 22,18 16,8"/>
+              <path d="M32,26 L36,12"/>
+              <path d="M25,18 L14,22"/>
+              <path d="M78,40 C86,24 98,18 104,8"/>
+              <path d="M88,26 L84,12"/>
+              <path d="M95,18 L106,22"/>
+            </g>
+
+            <!-- Toggleable Fairy Lights on Antlers -->
+            <g class="antler-lights">
+              <path d="M16,10 Q60,26 104,10" fill="none" stroke="#1e5631" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <circle class="antler-bulb-1" cx="18" cy="12" r="4" fill="#ff5964"/>
+              <circle class="antler-bulb-2" cx="35" cy="14" r="4" fill="#ffe066"/>
+              <circle class="antler-bulb-3" cx="50" cy="20" r="3.8" fill="#4ecdc4"/>
+              <circle class="antler-bulb-1" cx="70" cy="20" r="3.8" fill="#ff9f1c"/>
+              <circle class="antler-bulb-2" cx="85" cy="14" r="4" fill="#ff5964"/>
+              <circle class="antler-bulb-3" cx="102" cy="12" r="4" fill="#ffe066"/>
+            </g>
+
+            <!-- Ears -->
+            <ellipse cx="27" cy="56" rx="13" ry="8" transform="rotate(-22 27 56)" fill="${deer.coat}"/>
+            <ellipse cx="28" cy="56" rx="8" ry="4.5" transform="rotate(-22 28 56)" fill="#f3b6a4"/>
+            <ellipse cx="93" cy="56" rx="13" ry="8" transform="rotate(22 93 56)" fill="${deer.coat}"/>
+            <ellipse cx="92" cy="56" rx="8" ry="4.5" transform="rotate(22 92 56)" fill="#f3b6a4"/>
+
+            <!-- Neck & Head -->
+            <ellipse cx="60" cy="108" rx="26" ry="18" fill="${deer.coat}"/>
+            <ellipse cx="60" cy="70" rx="33" ry="31" fill="${deer.coat}"/>
+            <ellipse cx="60" cy="83" rx="22" ry="15" fill="${deer.belly}"/>
+
+            <!-- Eyes -->
+            <circle cx="46" cy="66" r="5" fill="#1c1917"/>
+            <circle cx="74" cy="66" r="5" fill="#1c1917"/>
+            <circle cx="44.5" cy="64" r="1.8" fill="#ffffff"/>
+            <circle cx="72.5" cy="64" r="1.8" fill="#ffffff"/>
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="36" cy="77" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.45"/>
+            <ellipse cx="84" cy="77" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.45"/>
+
+            <!-- Glowing Red Nose -->
+            <g class="deer-nose">
+              <ellipse cx="60" cy="78" rx="9" ry="7.2" fill="#e63946"/>
+              <ellipse cx="57" cy="75.5" rx="3" ry="2" fill="#ff9aa2"/>
+            </g>
+
+            <!-- Smile -->
+            <path d="M52,89 Q60,96 68,89" fill="none" stroke="#5c331d" stroke-width="2.6" stroke-linecap="round"/>
+
+            ${accessoryFront}
           </g>
-          ${accessoryBack}
-          <ellipse cx="27" cy="56" rx="13" ry="8" transform="rotate(-22 27 56)" fill="${deer.coat}"/>
-          <ellipse cx="28" cy="56" rx="8" ry="4.5" transform="rotate(-22 28 56)" fill="#f3b6a4"/>
-          <ellipse cx="93" cy="56" rx="13" ry="8" transform="rotate(22 93 56)" fill="${deer.coat}"/>
-          <ellipse cx="92" cy="56" rx="8" ry="4.5" transform="rotate(22 92 56)" fill="#f3b6a4"/>
-
-          <ellipse cx="60" cy="108" rx="26" ry="18" fill="${deer.coat}"/>
-          <ellipse cx="60" cy="70" rx="33" ry="31" fill="${deer.coat}"/>
-          <ellipse cx="60" cy="83" rx="22" ry="15" fill="${deer.belly}"/>
-
-          <circle cx="46" cy="66" r="5" fill="#1c1917"/>
-          <circle cx="74" cy="66" r="5" fill="#1c1917"/>
-          <circle cx="44.5" cy="64" r="1.8" fill="#ffffff"/>
-          <circle cx="72.5" cy="64" r="1.8" fill="#ffffff"/>
-
-          <ellipse cx="36" cy="77" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.45"/>
-          <ellipse cx="84" cy="77" rx="5.5" ry="3" fill="#ff8fa3" opacity="0.45"/>
-
-          <ellipse cx="60" cy="78" rx="9" ry="7.2" fill="#e63946"/>
-          <ellipse cx="57" cy="75.5" rx="3" ry="2" fill="#ff9aa2"/>
-
-          <path d="M52,89 Q60,96 68,89" fill="none" stroke="#5c331d" stroke-width="2.6" stroke-linecap="round"/>
-
-          ${accessoryFront}
         </svg>
       `;
     }
@@ -1532,17 +1891,65 @@
     }
 
     /* =========================================
+       GLOBAL FUN TOGGLES (LIGHTS & DISCO)
+    ========================================= */
+    document.getElementById('toggle-lights-btn').addEventListener('click', (e) => {
+      const isOn = document.body.classList.toggle('antler-lights-on');
+      e.currentTarget.classList.toggle('active-toggle', isOn);
+      e.currentTarget.textContent = isOn ? '💡 Гирлянды на рогах: ВКЛ' : '💡 Нарядить рога гирляндой';
+      SFX.boop();
+      showToast(isOn ? '✨ Рога всей семёрки сияют праздничными огоньками!' : '💡 Огоньки на рогах выключены.');
+    });
+
+    document.getElementById('toggle-disco-btn').addEventListener('click', (e) => {
+      const isOn = document.body.classList.toggle('disco-mode');
+      e.currentTarget.textContent = isOn ? '🪩 Остановить дискотеку' : '🪩 Оленья дискотека!';
+      if (isOn && !document.body.classList.contains('antler-lights-on')) {
+        document.body.classList.add('antler-lights-on');
+        const lightsBtn = document.getElementById('toggle-lights-btn');
+        lightsBtn.classList.add('active-toggle');
+        lightsBtn.textContent = '💡 Гирлянды на рогах: ВКЛ';
+      }
+      SFX.fanfare();
+      showToast(isOn ? '🕺 Танцуют все олени! Эльфы в полном шоке!' : '😌 Олени перевели дух после танцев.');
+    });
+
+    /* =========================================
        RENDER HERO, BETS, PETTING & TRACK
     ========================================= */
     function initUI() {
+      // Hero clickable parade
       const parade = document.getElementById('hero-parade');
       parade.innerHTML = DEER_LIST.map(d => `
-        <div class="hero-deer-chip" title="${d.name} — ${d.accLabel}">
+        <div class="hero-deer-chip" data-id="${d.id}" title="Нажми на ${d.name}, чтобы услышать прикол!">
           ${createDeerSVG(d)}
           <span>${d.name}</span>
+          <small class="hero-chip-sub">жми на меня!</small>
         </div>
       `).join('');
 
+      parade.querySelectorAll('.hero-deer-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const deer = DEER_LIST.find(d => d.id === chip.dataset.id);
+          SFX.boop();
+
+          chip.classList.remove('jump-pop', 'booped');
+          void chip.offsetWidth; // restart animation
+          chip.classList.add('jump-pop', 'booped');
+          setTimeout(() => chip.classList.remove('jump-pop', 'booped'), 520);
+
+          const oldBubble = chip.querySelector('.hero-speech');
+          if (oldBubble) oldBubble.remove();
+
+          const bubble = document.createElement('div');
+          bubble.className = 'hero-speech';
+          bubble.textContent = deer.heroLines[Math.floor(Math.random() * deer.heroLines.length)];
+          chip.appendChild(bubble);
+          setTimeout(() => bubble.remove(), 1850);
+        });
+      });
+
+      // Bet buttons
       const betGrid = document.getElementById('bet-grid');
       betGrid.innerHTML = DEER_LIST.map(d => `
         <button class="bet-btn" data-id="${d.id}">🦌 ${d.name}</button>
@@ -1553,13 +1960,15 @@
           state.betId = btn.dataset.id;
           betGrid.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('selected'));
           btn.classList.add('selected');
+          SFX.pet();
           const deer = DEER_LIST.find(d => d.id === state.betId);
           document.getElementById('bet-feedback').textContent =
-            `Ставка принята: ты болеешь за ${deer.name}! Не забудь погладить беглеца ниже на удачу 💖`;
+            `Ставка принята: ты болеешь за ${deer.name}! Не забудь погладить и угостить оленёнка ниже 💖`;
           updateRaceBonusPills();
         });
       });
 
+      // Petting cards with superpowers, boop nose & feed treats
       const petGrid = document.getElementById('pet-grid');
       petGrid.innerHTML = DEER_LIST.map(d => `
         <div class="pet-card" id="pet-card-${d.id}">
@@ -1568,7 +1977,15 @@
           </div>
           <div class="pet-name">${d.name}</div>
           <div class="pet-acc">${d.accLabel}</div>
-          <div class="pet-quote" id="pet-quote-${d.id}">Погладь меня перед побегом!</div>
+          <div class="deer-traits">
+            <div>⚡ <strong>Сила:</strong> ${d.superpower}</div>
+            <div>😅 <strong>Слабость:</strong> ${d.weakness}</div>
+          </div>
+          <div class="pet-quote" id="pet-quote-${d.id}">Погладь, бипни нос или угости меня!</div>
+          <div class="deer-mini-actions">
+            <button class="mini-btn boop-btn" data-id="${d.id}">🔴 Бипнуть нос</button>
+            <button class="mini-btn treat-btn" data-id="${d.id}">🥕 Угостить</button>
+          </div>
           <div class="pet-bar-wrap">
             <div class="pet-bar-labels">
               <span id="pet-pct-${d.id}">Готовность: 0%</span>
@@ -1586,18 +2003,28 @@
         let lastMoveTime = 0;
 
         zone.addEventListener('click', (e) => {
-          petDeer(id, 18, e.clientX, e.clientY);
+          SFX.pet();
+          petDeer(id, 16, e.clientX, e.clientY);
         });
 
         zone.addEventListener('pointermove', (e) => {
           const now = Date.now();
-          if (now - lastMoveTime > 150) {
+          if (now - lastMoveTime > 160) {
             lastMoveTime = now;
             petDeer(id, 6, e.clientX, e.clientY);
           }
         });
       });
 
+      petGrid.querySelectorAll('.boop-btn').forEach(btn => {
+        btn.addEventListener('click', () => boopDeerNose(btn.dataset.id));
+      });
+
+      petGrid.querySelectorAll('.treat-btn').forEach(btn => {
+        btn.addEventListener('click', () => feedDeerTreat(btn.dataset.id));
+      });
+
+      // Race lanes
       const lanesWrap = document.getElementById('race-lanes');
       lanesWrap.innerHTML = DEER_LIST.map((d, idx) => `
         <div class="race-lane" id="lane-${d.id}">
@@ -1618,10 +2045,11 @@
     ========================================= */
     function throwSnowballAtGrill() {
       if (state.fireLevel <= 0) {
-        showToast('❄️ Огонь уже полностью потушен! Бывшие студенты МГКИ получат фору на старте!');
+        showToast('❄️ Огонь уже полностью потушен! Олени получат фору на старте!');
         return;
       }
 
+      SFX.snowball();
       const scene = document.getElementById('grill-scene');
       const rect = scene.getBoundingClientRect();
 
@@ -1721,10 +2149,11 @@
         snowCap.setAttribute('opacity', '1');
         elfOverlays.forEach(el => el.setAttribute('opacity', '1'));
         fill.style.background = '#6ef3c5';
-        statusNote.textContent = '🎉 Ура! Мангал затушен, эльфы в снегу! Бывшие студенты МГКИ получают фору на старте!';
+        statusNote.textContent = '🎉 Ура! Мангал затушен, эльфы в снегу! Олени получают фору на старте забега!';
         throwBtn.disabled = true;
         relightBtn.style.display = 'inline-flex';
-        showToast('❄️ Мангал потушен! Сбежавшие студенты МГКИ получили фору!');
+        SFX.fanfare();
+        showToast('❄️ Мангал потушен! Оленята получили фору на старте!');
       } else {
         snowCap.setAttribute('opacity', '0');
         elfOverlays.forEach(el => el.setAttribute('opacity', '0'));
@@ -1732,8 +2161,8 @@
         throwBtn.disabled = false;
         relightBtn.style.display = 'none';
         if (pct === 100) {
-          bubble.textContent = '😈 Хе-хе, сбежали из МГКИ, но от нашего мангала не уйдёте!';
-          statusNote.textContent = 'Попади 5 раз снежками, чтобы затушить огонь и дать сбежавшим студентам МГКИ фору в финальном забеге!';
+          bubble.textContent = '😈 Хе-хе, угли снова горят! Скоро будет шашлык!';
+          statusNote.textContent = 'Попади 5 раз снежками, чтобы затушить огонь и дать оленям фору в финальном забеге!';
         } else {
           const hitsLeft = Math.ceil(pct / 20);
           statusNote.textContent = `Отличный бросок! Осталось попасть ещё ${hitsLeft} раз(а)!`;
@@ -1751,67 +2180,113 @@
     });
 
     /* =========================================
-       PETTING INTERACTIVE
+       PETTING, NOSE BOOP & TREATS
     ========================================= */
+    function boopDeerNose(id) {
+      const card = document.getElementById(`pet-card-${id}`);
+      const deer = DEER_LIST.find(d => d.id === id);
+      SFX.boop();
+
+      card.classList.remove('booped');
+      void card.offsetWidth;
+      card.classList.add('booped');
+      setTimeout(() => card.classList.remove('booped'), 550);
+
+      spawnParticle(card, '🔴 БИП!', null, null, '#ff6b78');
+      document.getElementById(`pet-quote-${id}`).textContent = deer.boopLine;
+      addPetProgress(id, 10);
+    }
+
+    function feedDeerTreat(id) {
+      const card = document.getElementById(`pet-card-${id}`);
+      const treat = TREATS[Math.floor(Math.random() * TREATS.length)];
+      SFX.munch();
+
+      card.classList.remove('munching');
+      void card.offsetWidth;
+      card.classList.add('munching');
+      setTimeout(() => card.classList.remove('munching'), 920);
+
+      spawnParticle(card, treat.icon);
+      setTimeout(() => spawnParticle(card, '✨'), 120);
+      document.getElementById(`pet-quote-${id}`).textContent = treat.text;
+      addPetProgress(id, 22);
+    }
+
     function petDeer(id, amount, clientX, clientY) {
       const card = document.getElementById(`pet-card-${id}`);
       const deer = DEER_LIST.find(d => d.id === id);
 
-      const prev = state.petProgress[id];
-      const next = Math.min(100, prev + amount);
-      state.petProgress[id] = next;
-
       card.classList.add('petting');
       setTimeout(() => card.classList.remove('petting'), 180);
-      spawnHeart(card, clientX, clientY);
+
+      const icons = ['💖', '✨', '❤️', '❄️', '💛'];
+      spawnParticle(card, icons[Math.floor(Math.random() * icons.length)], clientX, clientY);
+
+      const next = addPetProgress(id, amount);
+      const quoteIdx = Math.min(deer.quotes.length - 1, Math.floor((next / 100) * deer.quotes.length));
+      document.getElementById(`pet-quote-${id}`).textContent = deer.quotes[quoteIdx];
+    }
+
+    function addPetProgress(id, amount) {
+      const card = document.getElementById(`pet-card-${id}`);
+      const next = Math.min(100, (state.petProgress[id] || 0) + amount);
+      state.petProgress[id] = next;
 
       const luck = Math.round((next / 100) * 25);
       document.getElementById(`pet-pct-${id}`).textContent = `Готовность: ${next}%`;
       document.getElementById(`pet-luck-${id}`).textContent = `Удача побега: +${luck}%`;
       document.getElementById(`pet-fill-${id}`).style.width = `${next}%`;
 
-      const quoteIdx = Math.min(deer.quotes.length - 1, Math.floor((next / 100) * deer.quotes.length));
-      document.getElementById(`pet-quote-${id}`).textContent = deer.quotes[quoteIdx];
-
       if (next >= 100) {
         card.classList.add('maxed');
       }
 
       updatePetSummary();
+      return next;
     }
 
-    function spawnHeart(card, clientX, clientY) {
+    function spawnParticle(card, content, clientX = null, clientY = null, color = '#fff') {
       const rect = card.getBoundingClientRect();
-      const heart = document.createElement('span');
-      heart.className = 'floating-heart';
-      const icons = ['💖', '✨', '❤️', '❄️', '💛'];
-      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      const el = document.createElement('span');
+      el.className = 'floating-heart';
+      el.textContent = content;
+      el.style.color = color;
 
-      const x = clientX ? (clientX - rect.left) : (rect.width * (0.3 + Math.random() * 0.4));
-      const y = clientY ? (clientY - rect.top) : (rect.height * 0.35);
+      const x = clientX ? (clientX - rect.left) : (rect.width * (0.28 + Math.random() * 0.44));
+      const y = clientY ? (clientY - rect.top) : (rect.height * 0.25);
 
-      heart.style.left = x + 'px';
-      heart.style.top = y + 'px';
-      card.appendChild(heart);
-      setTimeout(() => heart.remove(), 920);
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      card.appendChild(el);
+      setTimeout(() => el.remove(), 950);
     }
 
     function updatePetSummary() {
       const readyCount = DEER_LIST.filter(d => state.petProgress[d.id] >= 100).length;
-      document.getElementById('pet-summary').textContent = `Готовы к побегу: ${readyCount} из ${DEER_LIST.length} студентов МГКИ`;
+      document.getElementById('pet-summary').textContent = `Готовы к побегу: ${readyCount} из ${DEER_LIST.length} оленей`;
 
       if (readyCount === DEER_LIST.length && !state.allPettedNotified) {
         state.allPettedNotified = true;
-        showToast('🎉 Вся семёрка МГКИ заглажена до блеска! Максимальная удача побега активирована!');
+        SFX.fanfare();
+        showToast('🎉 Вся семёрка заглажена и накормлена! Максимальная удача побега активирована!');
       }
     }
 
     document.getElementById('pet-all-btn').addEventListener('click', () => {
       DEER_LIST.forEach((d, idx) => {
         setTimeout(() => {
+          SFX.pet();
           petDeer(d.id, 100);
         }, idx * 80);
       });
+    });
+
+    document.getElementById('boop-all-btn').addEventListener('click', () => {
+      DEER_LIST.forEach((d, idx) => {
+        setTimeout(() => boopDeerNose(d.id), idx * 95);
+      });
+      showToast('🔴 БИП-БИП-БИП! Семь красных носов ослепили весь Северный полюс!');
     });
 
     /* =========================================
@@ -1831,7 +2306,7 @@
       }
 
       if (state.fireLevel <= 0) {
-        grillPill.textContent = '❄️ Мангал потушен: беглецы МГКИ стартуют с форой!';
+        grillPill.textContent = '❄️ Мангал потушен: олени стартуют с форой!';
         grillPill.classList.add('active');
       } else {
         grillPill.textContent = '🔥 Мангал горит (затуши его выше для форы!)';
@@ -1839,9 +2314,20 @@
       }
     }
 
+    function showRacerBubble(deerId, text) {
+      const racerEl = document.getElementById(`racer-${deerId}`);
+      if (!racerEl || racerEl.querySelector('.race-bubble')) return;
+      const b = document.createElement('div');
+      b.className = 'race-bubble';
+      b.textContent = text;
+      racerEl.appendChild(b);
+      setTimeout(() => b.remove(), 1450);
+    }
+
     function startRace() {
       if (state.racing) return;
       state.racing = true;
+      SFX.fanfare();
 
       const startBtn = document.getElementById('start-race-btn');
       const tangerineBtn = document.getElementById('tangerine-btn');
@@ -1882,20 +2368,22 @@
       });
 
       commentary.textContent = hasHeadStart
-        ? '❄️ Благодаря потушенному мангалу бывшие студенты МГКИ рванули с форой! Вперёд!'
-        : '🚨 Побег начался! Злые эльфы наступают на копыта! Кто из МГКИ быстрее?!';
+        ? '❄️ Благодаря потушенному мангалу олени рванули с форой! Вперёд!'
+        : '🚨 Побег начался! Злые эльфы наступают на копыта! Кто быстрее?!';
 
       const boostHandler = () => {
         if (!state.racing || state.tangerineCooldown) return;
         state.tangerineCooldown = true;
         tangerineBtn.disabled = true;
+        SFX.boop();
 
         runners.forEach(r => {
           if (!r.finished && (Math.random() < 0.6 || r.deer.id === state.betId)) {
             r.turboTicks = Math.max(r.turboTicks, 26);
+            showRacerBubble(r.deer.id, '🍊 МАНДАРИН!');
           }
         });
-        commentary.textContent = '🍊 МАНДАРИНКОВЫЙ ЗАРЯД! Выпускники МГКИ включили турбо-носы!';
+        commentary.textContent = '🍊 МАНДАРИНКОВЫЙ ЗАРЯД! Олени включили турбо-носы!';
 
         setTimeout(() => {
           state.tangerineCooldown = false;
@@ -1910,6 +2398,16 @@
 
         if (tick % 65 === 0) {
           commentary.textContent = RACE_HYPES[Math.floor(Math.random() * RACE_HYPES.length)];
+        }
+
+        // Random funny shout from one of the running deer
+        if (tick % 45 === 0) {
+          const active = runners.filter(r => !r.finished);
+          if (active.length) {
+            const pick = active[Math.floor(Math.random() * active.length)];
+            const shout = RACE_MINI_QUOTES[Math.floor(Math.random() * RACE_MINI_QUOTES.length)];
+            showRacerBubble(pick.deer.id, shout);
+          }
         }
 
         runners.forEach(r => {
@@ -1965,17 +2463,17 @@
       const tangerineBtn = document.getElementById('tangerine-btn');
 
       startBtn.disabled = false;
-      startBtn.textContent = '🔄 Устроить новый побег!';
+      startBtn.textContent = '🔄 Устроить новый забег!';
       tangerineBtn.disabled = true;
 
       runners.sort((a, b) => a.finishOrder - b.finishOrder);
       const winner = runners[0].deer;
 
       document.getElementById('race-commentary').textContent =
-        `🏆 ФИНИШ! Первым из бывших студентов МГКИ от эльфов сбежал(а) ${winner.name}! Вся семёрка спасена!`;
+        `🏆 ФИНИШ! Первым от эльфов сбежал(а) ${winner.name}! Все оленята спасены!`;
 
       document.getElementById('winner-showcase').innerHTML = createDeerSVG(winner);
-      document.getElementById('winner-title').textContent = `🥇 Главный беглец МГКИ — ${winner.name}!`;
+      document.getElementById('winner-title').textContent = `🥇 Победитель побега — ${winner.name}!`;
       document.getElementById('winner-prophecy').textContent = `✨ Рождественское пророчество: ${winner.prophecy}`;
 
       const betOutcome = document.getElementById('bet-outcome');
@@ -1997,13 +2495,14 @@
         const luck = Math.round((state.petProgress[r.deer.id] || 0) / 100 * 25);
         return `
           <div class="lb-row">
-            <span>${medals[idx]} ${r.deer.name}</span>
-            <span style="font-size:0.85rem; opacity:0.85;">Удача: +${luck}%</span>
+            <span>${medals[idx]} ${r.deer.name} <small style="opacity:0.75;">(удача +${luck}%)</small></span>
+            <span class="lb-title">${FUN_AWARDS[idx]}</span>
           </div>
         `;
       }).join('');
 
       document.getElementById('race-results').classList.add('show');
+      SFX.fanfare();
       launchFireworksBurst(7);
     }
 
@@ -2035,6 +2534,7 @@
       `;
 
       el.addEventListener('click', () => {
+        SFX.pet();
         const wish = WISHES[Math.floor(Math.random() * WISHES.length)];
         showToast(wish);
         el.remove();
@@ -2164,8 +2664,9 @@
     }
 
     document.getElementById('fireworks-btn').addEventListener('click', () => {
+      SFX.fanfare();
       launchFireworksBurst(8);
-      showToast('🎆 С Рождеством, выпускники МГКИ! Пусть год сияет так же ярко!');
+      showToast('🎆 С Рождеством! Пусть этот год сияет так же ярко!');
     });
 
     initUI();
